@@ -1,0 +1,348 @@
+@import 'tailwindcss';
+
+/* Design tokens. Ink matches the logo background (#1a1a1a) so the logo sits
+   on dark surfaces without a visible box; gold is sampled from the logo. */
+@theme {
+  --color-ink: #1a1a1a;
+  --color-ink-2: #232220;
+  --color-ink-3: #2e2c28;
+  --color-paper: #f6f1e7;
+  --color-paper-2: #ece4d3;
+  --color-cream: #f3eee3;
+  --color-gold: #d2a23a;
+  --color-gold-light: #e8cb78;
+  --color-gold-deep: #7f5c0e;
+  --color-mute: #5d584e;
+  --color-mute-ink: #aaa498;
+
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-onest), 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --breakpoint-xs: 420px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-gold-light);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Layout helpers */
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px));
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 56px;
+  }
+}
+
+@utility band {
+  padding-block: clamp(80px, 11vw, 150px);
+}
+
+/* Central Asian pointed arch: the shape defined once in layout.tsx (#arch). */
+@utility arch {
+  clip-path: url(#arch);
+  -webkit-clip-path: url(#arch);
+}
+
+/* Buttons */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  transition:
+    background-color 0.3s var(--ease-soft),
+    color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft),
+    transform 0.3s var(--ease-soft);
+  white-space: nowrap;
+  & svg {
+    transition: transform 0.35s var(--ease-soft);
+  }
+  &:hover svg {
+    transform: translateX(3px);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  &:hover {
+    background: var(--color-gold-light);
+  }
+}
+
+@utility btn-ink {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  &:hover {
+    background: var(--color-ink-3);
+  }
+}
+
+@utility btn-line-light {
+  border: 1px solid rgb(243 238 227 / 0.28);
+  color: var(--color-cream);
+  &:hover {
+    border-color: var(--color-gold-light);
+    color: var(--color-gold-light);
+  }
+}
+
+@utility btn-line-dark {
+  border: 1px solid rgb(26 26 26 / 0.25);
+  color: var(--color-ink);
+  &:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+/* Small section kicker: gold star + sentence-case text */
+@utility kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Reveal on scroll. Content is hidden only when JS is running (the `js`
+   class is set by an inline script), and a fallback animation shows it
+   after 3 s in case the observer never runs. */
+.js [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: reveal-fallback 0.6s 3s forwards;
+}
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+  transition-delay: var(--d, 0ms);
+}
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero entrance (pure CSS, runs once on load) */
+.rise {
+  animation: rise 1.1s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.unveil {
+  animation: unveil 1.6s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes unveil {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.spin-slow {
+  animation: spin 48s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Photo zoom on hover for interactive tiles */
+.zoom img {
+  transition: transform 1.2s var(--ease-soft);
+}
+.zoom:hover img,
+.zoom:focus-visible img {
+  transform: scale(1.045);
+}
+
+/* Horizontal snap list (programs on phones) */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: start;
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  min-height: 54px;
+  padding: 0.85rem 1rem;
+  font-size: 16px;
+  color: var(--color-cream);
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(243 238 227 / 0.16);
+  border-radius: 10px;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.field::placeholder {
+  color: rgb(243 238 227 / 0.38);
+}
+.field:hover {
+  border-color: rgb(243 238 227 / 0.3);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: rgb(255 255 255 / 0.06);
+}
+.field[aria-invalid='true'] {
+  border-color: #e08a6d;
+}
+
+/* Lightbox */
+dialog.lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(14 14 14 / 0.96);
+  color: var(--color-cream);
+}
+dialog.lightbox::backdrop {
+  background: rgb(14 14 14 / 0.9);
+}
+dialog.lightbox[open] {
+  animation: fade 0.35s ease both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    animation-delay: 0ms !important;
+  }
+  .js [data-reveal]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile menu items rise in when the panel opens */
+#mobile-menu:not([hidden]) .menu-item {
+  animation: rise 0.6s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.snap-row {
+  scroll-padding-inline: 20px;
+}
+
+/* Site assistant (src/components/Assistant.tsx) */
+.assistant-panel:not([hidden]) {
+  animation: assistant-in 0.32s var(--ease-soft) both;
+  transform-origin: bottom right;
+}
+@keyframes assistant-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+.assistant-msg {
+  animation: fade 0.35s ease both;
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.3;
+  animation: typing 1.1s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  30% {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
