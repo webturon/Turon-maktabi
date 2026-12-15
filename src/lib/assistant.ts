@@ -41,7 +41,7 @@ export function prepareAssistantTopics(t: Dict): PreparedTopic[] {
     galleryNote: t.gallery.note,
   }
   const links: Record<string, string | null> = {
-    '{map}': mapLinks(siteConfig.address.mapQuery).google,
+    '{map}': mapLinks(siteConfig.address).google,
     '{tel}': phoneHref(siteConfig.phone),
     '{telegram}': telegram,
   }

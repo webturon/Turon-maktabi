@@ -62,8 +62,8 @@ export const uz = {
     locality: 'O‘zbekiston tumani',
     region: 'Farg‘ona viloyati',
     hours: [
-      { days: 'Dushanba – Juma', time: '09:00 – 17:00' },
-      { days: 'Shanba', time: '09:00 – 12:00' },
+      { days: 'Dushanba – Juma', time: '07:00 – 18:00' },
+      { days: 'Shanba', time: '07:00 – 12:00' },
     ],
   },
 

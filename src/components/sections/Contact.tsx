@@ -30,7 +30,7 @@ export default function Contact({ t }: { t: Dict }) {
   const { contact, school } = t
   const tg = telegramContactUrl()
   const ig = isPlaceholder(siteConfig.instagramUrl) ? null : siteConfig.instagramUrl
-  const maps = mapLinks(siteConfig.address.mapQuery)
+  const maps = mapLinks(siteConfig.address)
   const linkCls =
     'underline decoration-ink/20 underline-offset-4 transition-colors hover:text-gold-deep hover:decoration-gold'
 
@@ -102,8 +102,7 @@ export default function Contact({ t }: { t: Dict }) {
           </ul>
         </div>
 
-        {/* Location panel. The exact coordinates are not known yet, so this is
-            a designed placeholder with links that search the address. */}
+        {/* Location panel. */}
         <div
           data-reveal
           className="lg:col-span-6"

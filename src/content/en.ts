@@ -27,8 +27,8 @@ export const en: Dict = {
     locality: 'Uzbekistan District',
     region: 'Fergana Region',
     hours: [
-      { days: 'Monday – Friday', time: '09:00 – 17:00' },
-      { days: 'Saturday', time: '09:00 – 12:00' },
+      { days: 'Monday – Friday', time: '07:00 – 18:00' },
+      { days: 'Saturday', time: '07:00 – 12:00' },
     ],
   },
 
