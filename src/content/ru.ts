@@ -352,7 +352,8 @@ export const ru: Dict = {
         photo: '',
       },
       { name: '', role: 'Медсестра', bio: '', photo: '' },
-      { name: '', role: 'Администраторы', bio: '', photo: '' },
+      { name: '', role: 'Администратор', bio: '', photo: '' },
+      { name: '', role: 'Администратор', bio: '', photo: '' },
     ],
   },
 

@@ -59,7 +59,11 @@ export default function Team({ t }: { t: Dict }) {
           {/* Phones: compact rows; from 640px: three arches side by side. */}
           <ul className="mt-8 grid grid-cols-1 gap-y-6 sm:mt-10 sm:grid-cols-3 sm:gap-x-8 lg:gap-x-12">
             {team.leaders.map((p, i) => (
-              <li key={p.role} data-reveal style={{ '--d': `${i * 110}ms` } as React.CSSProperties}>
+              <li
+                key={`${p.role}-${i}`}
+                data-reveal
+                style={{ '--d': `${i * 110}ms` } as React.CSSProperties}
+              >
                 <article className="zoom flex items-center gap-5 sm:block">
                   <div className="w-[104px] shrink-0 sm:w-auto">
                     <Portrait

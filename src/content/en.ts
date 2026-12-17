@@ -341,7 +341,8 @@ export const en: Dict = {
       { name: '', role: 'Deputy Director for Moral and Educational Work', bio: '', photo: '' },
       { name: '', role: 'Deputy Director for Economic Affairs', bio: '', photo: '' },
       { name: '', role: 'Nurse', bio: '', photo: '' },
-      { name: '', role: 'Administrators', bio: '', photo: '' },
+      { name: '', role: 'Administrator', bio: '', photo: '' },
+      { name: '', role: 'Administrator', bio: '', photo: '' },
     ],
   },
 

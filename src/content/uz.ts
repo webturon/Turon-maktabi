@@ -405,7 +405,8 @@ export const uz = {
         photo: '',
       },
       { name: '', role: 'Hamshira', bio: '', photo: '' },
-      { name: '', role: 'Administratorlar', bio: '', photo: '' },
+      { name: '', role: 'Administrator', bio: '', photo: '' },
+      { name: '', role: 'Administrator', bio: '', photo: '' },
     ],
   },
 
