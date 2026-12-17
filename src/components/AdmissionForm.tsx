@@ -2,18 +2,21 @@
 
 import { useRef, useState } from 'react'
 import type { Dict } from '@/content/uz'
-import {
-  admissionTelegramLink,
-  buildAdmissionMessage,
-  type AdmissionRequest,
-  type TelegramTarget,
-} from '@/lib/telegram'
-import { ArrowRight, Check, Copy, Telegram } from './Icons'
+import { ArrowRight, Check } from './Icons'
+
+type AdmissionRequest = {
+  parentName: string
+  phone: string
+  childName: string
+  note: string
+}
 
 type Field = keyof AdmissionRequest
 type Errors = Partial<Record<Field, string>>
 
 const EMPTY: AdmissionRequest = { parentName: '', phone: '', childName: '', note: '' }
+const GOOGLE_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdMx0UYC16pUmtldoCzIBQ1T-FLwyjpoHOWNpk8kvS1M2YBGA/viewform'
 
 function phoneDigits(v: string) {
   return v.replace(/\D/g, '')
@@ -30,6 +33,7 @@ function formatPhone(v: string) {
 }
 
 type Form = Dict['admission']['form']
+type FormOpenState = { url: string; blocked: boolean }
 
 function validate(v: AdmissionRequest, f: Form): Errors {
   const e: Errors = {}
@@ -40,19 +44,14 @@ function validate(v: AdmissionRequest, f: Form): Errors {
   return e
 }
 
-type Sent = TelegramTarget & { message: string; copied: boolean; blocked: boolean }
-
 export default function AdmissionForm({
   form: f,
-  message: labels,
 }: {
   form: Form
-  message: Dict['admission']['message']
 }) {
   const [values, setValues] = useState<AdmissionRequest>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
-  const [sent, setSent] = useState<Sent | null>(null)
-  const [copyDone, setCopyDone] = useState(false)
+  const [formOpen, setFormOpen] = useState<FormOpenState | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
 
@@ -60,15 +59,6 @@ export default function AdmissionForm({
     const value = e.target.value
     setValues((v) => ({ ...v, [name]: value }))
     if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }))
-  }
-
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text)
-      return true
-    } catch {
-      return false
-    }
   }
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -87,63 +77,47 @@ export default function AdmissionForm({
       return
     }
 
-    const message = buildAdmissionMessage(clean, labels)
-    const target = admissionTelegramLink(message)
-    // Copy first, while this page still has focus, then open Telegram.
-    const copying = copy(message)
-    const win = window.open(target.url, '_blank')
+    const target = new URL(GOOGLE_FORM_URL)
+    target.searchParams.set('usp', 'pp_url')
+    target.searchParams.set('entry.622064174', clean.parentName)
+    target.searchParams.set('entry.636878337', clean.childName)
+    target.searchParams.set('entry.1776970859', clean.phone)
+    target.searchParams.set('entry.296140481', clean.note)
+
+    const url = target.toString()
+    const win = window.open(url, '_blank')
     if (win) win.opener = null
 
     setValues(clean)
-    setCopyDone(false)
-    const base: Sent = { ...target, message, copied: false, blocked: !win }
-    setSent(base)
-    copying.then((ok) => setSent((s) => (s && s.message === message ? { ...s, copied: ok } : s)))
+    setFormOpen({ url, blocked: !win })
     requestAnimationFrame(() => statusRef.current?.focus())
   }
 
-  if (sent) {
+  if (formOpen) {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="outline-none">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-gold text-ink">
-          <Telegram size={26} />
+          <Check size={26} />
         </span>
         <h3 className="mt-7 text-[34px] md:text-[40px]">
-          {sent.blocked ? f.blockedTitle : f.opened.title}
+          {formOpen.blocked ? f.openBlockedTitle : f.openedTitle}
         </h3>
-        <div className="mt-4 space-y-3 text-[16px] leading-[1.7] text-cream/75">
-          {sent.blocked ? (
-            <p>{f.blocked}</p>
-          ) : (
-            <p>{sent.mode === 'chat' ? f.opened.chat : f.opened.share}</p>
-          )}
-          {sent.copied && <p className="text-cream/60">{f.opened.copied}</p>}
-        </div>
-
-        <pre className="mt-7 max-h-56 overflow-auto whitespace-pre-wrap rounded-[8px] border border-cream/12 bg-white/[0.03] p-5 font-sans text-[14.5px] leading-[1.65] text-cream/85">
-          {sent.message}
-        </pre>
+        <p className="mt-4 text-[16px] leading-[1.7] text-cream/75">
+          {formOpen.blocked ? f.openBlocked : f.opened}
+        </p>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href={sent.url} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
-            <Telegram size={18} />
-            {f.opened.reopen}
+          <a href={formOpen.url} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+            {f.openLink}
+            <ArrowRight size={18} />
           </a>
-          <button
-            type="button"
-            className="btn btn-line-light"
-            onClick={async () => setCopyDone(await copy(sent.message))}
-          >
-            {copyDone ? <Check size={18} /> : <Copy size={18} />}
-            {copyDone ? f.opened.copyDone : f.opened.copy}
-          </button>
         </div>
         <button
           type="button"
-          onClick={() => setSent(null)}
+          onClick={() => setFormOpen(null)}
           className="mt-6 text-[14.5px] text-cream/60 underline decoration-cream/25 underline-offset-4 hover:text-gold-light"
         >
-          {f.opened.edit}
+          {f.edit}
         </button>
       </div>
     )
@@ -233,11 +207,9 @@ export default function AdmissionForm({
       </div>
 
       <button type="submit" className="btn btn-gold mt-8 w-full">
-        <Telegram size={19} />
         {f.submit}
         <ArrowRight size={18} />
       </button>
-      <p className="mt-4 text-center text-[13.5px] text-cream/50">{f.hint}</p>
     </form>
   )
 }

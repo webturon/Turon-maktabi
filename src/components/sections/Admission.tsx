@@ -77,7 +77,7 @@ export default function Admission({ t }: { t: Dict }) {
 
         <div className="lg:col-span-7">
           <div className="relative rounded-[6px] bg-ink p-6 text-cream shadow-[0_40px_80px_-40px_rgb(26_26_26/0.55)] xs:p-8 md:p-12 lg:-mt-80">
-            <AdmissionForm form={admission.form} message={admission.message} />
+            <AdmissionForm form={admission.form} />
           </div>
         </div>
       </div>

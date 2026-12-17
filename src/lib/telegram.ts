@@ -1,23 +1,4 @@
 import { siteConfig, isPlaceholder } from '@/config/site'
-import type { Dict } from '@/content/uz'
-
-export type AdmissionRequest = {
-  parentName: string
-  phone: string
-  childName: string
-  note: string
-}
-
-export function buildAdmissionMessage(
-  r: AdmissionRequest,
-  l: Dict['admission']['message']
-): string {
-  const lines = [l.greeting, '', `${l.parent}: ${r.parentName}`, `${l.phone}: ${r.phone}`]
-  lines.push(`${l.child}: ${r.childName}`)
-  if (r.note) lines.push(`${l.note}: ${r.note}`)
-  lines.push('', l.via)
-  return lines.join('\n')
-}
 
 export type TelegramTarget = { url: string; mode: 'chat' | 'share' }
 

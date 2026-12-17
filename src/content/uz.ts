@@ -307,7 +307,7 @@ export const uz = {
     lead: 'Arizani qoldiring — qabul bo‘limi siz bilan bog‘lanib, qabul shartlari, sinflar va maktabga tashrif haqida batafsil ma’lumot beradi.',
     image: { src: '/images/backpacks', alt: 'Ryukzak taqqan bolalar maktab tomon yurmoqda' },
     steps: [
-      { title: 'Ariza qoldiring', text: 'Formani to‘ldiring va Telegram orqali yuboring.' },
+      { title: 'Ariza qoldiring', text: 'Formani to‘ldirib, Google Form orqali yuboring.' },
       {
         title: 'Suhbatlashamiz',
         text: 'Qabul bo‘limi siz bilan bog‘lanib, savollaringizga javob beradi.',
@@ -315,19 +315,9 @@ export const uz = {
       { title: 'Maktabga tashrif', text: 'Sinfxonalar va ustozlar bilan yaqindan tanishasiz.' },
     ],
     callLabel: 'Yoki qo‘ng‘iroq qiling',
-    // Labels of the Telegram message the form prepares.
-    message: {
-      greeting: 'Assalomu alaykum! Qabul bo‘yicha ariza:',
-      parent: 'Ota-ona',
-      phone: 'Telefon',
-      child: 'Farzandi',
-      note: 'Izoh',
-      via: '(Turon Odob-ilm sayti orqali)',
-    },
     form: {
       title: 'Qabulga ariza',
-      intro:
-        'Ma’lumotlaringiz saytda saqlanmaydi — ular faqat siz Telegram’da yuboradigan xabarda bo‘ladi.',
+      intro: 'Ma’lumotlaringiz Google Formda oldindan to‘ldiriladi. Arizani yuborish uchun formadagi “Yuborish” tugmasini bosing.',
       fields: {
         parentName: { label: 'Ota-onaning ismi', placeholder: 'Masalan, Dilnoza Karimova' },
         phone: { label: 'Telefon raqami', placeholder: '+998 90 123 45 67' },
@@ -343,21 +333,13 @@ export const uz = {
         phone: 'Telefon raqamini to‘liq kiriting, masalan +998 90 123 45 67.',
         childName: 'Farzandingizning ismini kiriting.',
       },
-      submit: 'Telegram orqali yuborish',
-      hint: 'Tugmani bosganingizda Telegram ochiladi va xabar tayyor holda chiqadi.',
-      opened: {
-        title: 'Telegram ochildi',
-        chat: 'Xabaringiz chat oynasida tayyor turibdi. Uni maktabga yetkazish uchun Telegram’dagi «Yuborish» tugmasini bosing.',
-        share: 'Ochilgan oynada maktab chatini tanlang va xabarni yuboring.',
-        copied: 'Xabar matni nusxalandi: agar u Telegram’da ko‘rinmasa, joylashtiring (Paste).',
-        reopen: 'Telegram’ni qayta ochish',
-        copy: 'Matnni nusxalash',
-        copyDone: 'Nusxalandi',
-        edit: 'Arizani tahrirlash',
-      },
-      blockedTitle: 'Telegram ochilmadi',
-      blocked:
-        'Brauzer yangi oynani to‘sib qo‘ydi. Pastdagi tugma orqali Telegram’ni oching yoki matnni nusxalab yuboring.',
+      submit: 'Ariza yuborish',
+      openedTitle: 'Google Form ochildi',
+      opened: 'Ma’lumotlar formaga kiritildi. Arizani yuborish uchun Google Formdagi “Yuborish” tugmasini bosing.',
+      openLink: 'Google Formni ochish',
+      openBlockedTitle: 'Google Form yangi oynada ochilmadi',
+      openBlocked: 'Brauzer yangi oynani to‘sdi. Quyidagi tugma orqali Google Formni oching.',
+      edit: 'Arizani tahrirlash',
     },
   },
 
