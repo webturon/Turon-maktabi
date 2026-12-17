@@ -329,24 +329,19 @@ export const en: Dict = {
 
   team: {
     kicker: 'Our team',
-    title: 'Leadership and teachers',
-    lead: 'The people who lead the school and work with your children every day.',
+    title: 'Leadership',
+    lead: 'The people who lead the school.',
     leadersTitle: 'Leadership',
     teachersTitle: 'Teachers',
     pending: 'Details coming soon',
-    note: 'Names, photos and details of the leadership and teachers will be added once the school confirms them.',
+    note: 'Names, photos and details of the leadership will be added once the school confirms them.',
     leaders: [
       { name: '', role: 'Director', bio: '', photo: '' },
       { name: '', role: 'Deputy Director for Academic Affairs', bio: '', photo: '' },
       { name: '', role: 'Deputy Director for Moral and Educational Work', bio: '', photo: '' },
-    ],
-    teachers: [
-      { name: '', subject: 'Uzbek language and literature', role: 'Senior teacher', photo: '' },
-      { name: '', subject: 'Mathematics', role: 'Senior teacher', photo: '' },
-      { name: '', subject: 'English', role: 'Senior teacher', photo: '' },
-      { name: '', subject: 'Russian', role: 'Senior teacher', photo: '' },
-      { name: '', subject: 'Physics', role: 'Senior teacher', photo: '' },
-      { name: '', subject: 'Primary school', role: 'Senior teacher', photo: '' },
+      { name: '', role: 'Deputy Director for Economic Affairs', bio: '', photo: '' },
+      { name: '', role: 'Nurse', bio: '', photo: '' },
+      { name: '', role: 'Administrators', bio: '', photo: '' },
     ],
   },
 

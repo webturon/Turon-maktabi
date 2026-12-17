@@ -380,13 +380,13 @@ export const uz = {
 
   team: {
     kicker: 'Jamoamiz',
-    title: 'Rahbariyat va ustozlar',
-    lead: 'Maktabni boshqaradigan va har kuni farzandlaringiz bilan ishlaydigan insonlar.',
+    title: 'Rahbariyat',
+    lead: 'Maktabni boshqaradigan insonlar.',
     leadersTitle: 'Rahbariyat',
     teachersTitle: 'Ustozlar',
     // Shown while a person's name is empty.
     pending: 'Ma’lumot tez orada',
-    note: 'Rahbariyat va ustozlarning ismi, surati va ma’lumotlari maktab tasdiqlagach joylanadi.',
+    note: 'Rahbariyatning ismi, surati va ma’lumotlari maktab tasdiqlagach joylanadi.',
     // Fill in name, bio and photo ("/images/<file>", see README) when the school sends them.
     // The role and subject lists are typical for a school and must be confirmed too.
     leaders: [
@@ -398,14 +398,14 @@ export const uz = {
         bio: '',
         photo: '',
       },
-    ],
-    teachers: [
-      { name: '', subject: 'Ona tili va adabiyot', role: 'Katta o‘qituvchi', photo: '' },
-      { name: '', subject: 'Matematika', role: 'Katta o‘qituvchi', photo: '' },
-      { name: '', subject: 'Ingliz tili', role: 'Katta o‘qituvchi', photo: '' },
-      { name: '', subject: 'Rus tili', role: 'Katta o‘qituvchi', photo: '' },
-      { name: '', subject: 'Fizika', role: 'Katta o‘qituvchi', photo: '' },
-      { name: '', subject: 'Boshlang‘ich sinflar', role: 'Katta o‘qituvchi', photo: '' },
+      {
+        name: '',
+        role: 'Direktorning xo‘jalik ishlari bo‘yicha o‘rinbosari',
+        bio: '',
+        photo: '',
+      },
+      { name: '', role: 'Hamshira', bio: '', photo: '' },
+      { name: '', role: 'Administratorlar', bio: '', photo: '' },
     ],
   },
 

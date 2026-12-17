@@ -94,45 +94,6 @@ export default function Team({ t }: { t: Dict }) {
           </ul>
         </div>
 
-        <div className="mt-16 md:mt-24">
-          <GroupTitle>{team.teachersTitle}</GroupTitle>
-          <ul className="mt-8 grid grid-cols-1 gap-y-5 sm:mt-10 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-6 lg:gap-x-7">
-            {team.teachers.map((p, i) => (
-              <li
-                key={p.subject}
-                data-reveal
-                style={{ '--d': `${(i % 6) * 70}ms` } as React.CSSProperties}
-              >
-                <article className="zoom flex items-center gap-4 sm:block">
-                  <div className="w-[64px] shrink-0 sm:w-auto">
-                    <Portrait
-                      photo={p.photo}
-                      alt={p.name}
-                      sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 64px"
-                    />
-                  </div>
-                  <div className="sm:pt-5">
-                    {p.name ? (
-                      <>
-                        <h4 className="font-display text-[22px] leading-[1.15]">{p.name}</h4>
-                        <p className="mt-1.5 text-[13.5px] leading-snug text-gold-deep">
-                          {p.subject}
-                        </p>
-                        <p className="mt-0.5 text-[13px] text-mute">{p.role}</p>
-                      </>
-                    ) : (
-                      <>
-                        <h4 className="font-display text-[21px] leading-[1.15]">{p.subject}</h4>
-                        <p className="mt-1.5 text-[13px] text-mute">{p.role}</p>
-                      </>
-                    )}
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         <p className="mt-14 border-t border-ink/10 pt-6 text-[14px] text-mute md:mt-20">
           {team.note}
         </p>
