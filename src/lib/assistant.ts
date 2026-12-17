@@ -21,7 +21,9 @@ export function assistantText(t: Dict) {
  */
 export function prepareAssistantTopics(t: Dict): PreparedTopic[] {
   const telegram = telegramContactUrl()
-  const instagram = isPlaceholder(siteConfig.instagramUrl) ? null : siteConfig.instagramUrl
+  const instagram = isPlaceholder(siteConfig.instagramHandle)
+    ? null
+    : `@${siteConfig.instagramHandle}`
   const shown = (url: string | null) => (url ? url.replace(/^https?:\/\//, '') : t.ui.linkSoon)
 
   const values: Record<string, string> = {

@@ -29,7 +29,7 @@ function Row({
 export default function Contact({ t }: { t: Dict }) {
   const { contact, school } = t
   const tg = telegramContactUrl()
-  const ig = isPlaceholder(siteConfig.instagramUrl) ? null : siteConfig.instagramUrl
+  const ig = isPlaceholder(siteConfig.instagramHandle) ? null : siteConfig.instagramHandle
   const maps = mapLinks(siteConfig.address)
   const linkCls =
     'underline decoration-ink/20 underline-offset-4 transition-colors hover:text-gold-deep hover:decoration-gold'
@@ -91,13 +91,7 @@ export default function Contact({ t }: { t: Dict }) {
               )}
             </Row>
             <Row icon={<Instagram size={18} />} label={contact.labels.instagram}>
-              {ig ? (
-                <a href={ig} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                  {ig.replace(/^https?:\/\/(www\.)?/, '')}
-                </a>
-              ) : (
-                <span className="text-mute">{t.ui.linkSoon}</span>
-              )}
+              {ig ? <span>@{ig}</span> : <span className="text-mute">{t.ui.linkSoon}</span>}
             </Row>
           </ul>
         </div>

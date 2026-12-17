@@ -7,12 +7,9 @@ import { ArrowUp, Instagram, Telegram } from '../Icons'
 export default function Footer({ t }: { t: Dict }) {
   const { footer, nav, cta, school, ui } = t
   const tg = telegramContactUrl()
-  const ig = isPlaceholder(siteConfig.instagramUrl) ? null : siteConfig.instagramUrl
+  const ig = isPlaceholder(siteConfig.instagramHandle) ? null : siteConfig.instagramHandle
   const year = new Date().getFullYear()
-  const social = [
-    { name: 'Telegram', href: tg, icon: <Telegram size={19} /> },
-    { name: 'Instagram', href: ig, icon: <Instagram size={19} /> },
-  ]
+  const social = [{ name: 'Telegram', href: tg, icon: <Telegram size={19} /> }]
 
   return (
     <footer className="bg-ink text-cream">
@@ -87,7 +84,7 @@ export default function Footer({ t }: { t: Dict }) {
 
         <div className="lg:col-span-2">
           <p className="text-[13.5px] text-gold-light">{footer.social}</p>
-          <ul className="mt-5 flex gap-3">
+          <ul className="mt-5 flex flex-wrap items-center gap-3">
             {social.map((s) => (
               <li key={s.name}>
                 {s.href ? (
@@ -113,6 +110,12 @@ export default function Footer({ t }: { t: Dict }) {
                 )}
               </li>
             ))}
+            {ig && (
+              <li className="flex min-h-11 items-center gap-2 text-[14px] text-cream/75">
+                <Instagram size={19} />
+                <span>@{ig}</span>
+              </li>
+            )}
           </ul>
         </div>
       </div>

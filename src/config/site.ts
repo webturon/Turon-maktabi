@@ -28,7 +28,7 @@ export const siteConfig = {
   // from TZ §4
   phone: '+998 55 808 55 75',
 
-  instagramUrl: 'https://www.instagram.com/turonodobilm_yaypan?gwpx=MXR4NHc4dzdrNWRwcQ==',
+  instagramHandle: 'turonodobilm_yaypan',
 
   address: {
     // Text used to search the address on Google Maps / Yandex Maps.
