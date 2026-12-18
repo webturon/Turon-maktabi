@@ -274,6 +274,7 @@ export const ru: Dict = {
         parentName: { label: 'Имя родителя', placeholder: 'Например, Дилноза Каримова' },
         phone: { label: 'Номер телефона', placeholder: '+998 90 123 45 67' },
         childName: { label: 'Имя ребёнка', placeholder: 'Например, Азиза' },
+        grade: { label: 'Класс', placeholder: 'Например: 3 класс' },
         note: {
           label: 'Вопрос или комментарий',
           optional: 'необязательно',
@@ -284,6 +285,7 @@ export const ru: Dict = {
         parentName: 'Введите ваше имя.',
         phone: 'Введите номер телефона полностью, например +998 90 123 45 67.',
         childName: 'Введите имя ребёнка.',
+        grade: 'Введите класс.',
       },
       submit: 'Отправить заявку',
       openedTitle: 'Google Форма открыта',

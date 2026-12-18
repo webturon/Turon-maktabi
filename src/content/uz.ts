@@ -322,6 +322,7 @@ export const uz = {
         parentName: { label: 'Ota-onaning ismi', placeholder: 'Masalan, Dilnoza Karimova' },
         phone: { label: 'Telefon raqami', placeholder: '+998 90 123 45 67' },
         childName: { label: 'Farzandingizning ismi', placeholder: 'Masalan, Aziza' },
+        grade: { label: 'Sinf', placeholder: 'Masalan: 3-Sinf' },
         note: {
           label: 'Savol yoki izoh',
           optional: 'ixtiyoriy',
@@ -332,6 +333,7 @@ export const uz = {
         parentName: 'Ismingizni kiriting.',
         phone: 'Telefon raqamini to‘liq kiriting, masalan +998 90 123 45 67.',
         childName: 'Farzandingizning ismini kiriting.',
+        grade: 'Sinfni kiriting.',
       },
       submit: 'Ariza yuborish',
       openedTitle: 'Google Form ochildi',

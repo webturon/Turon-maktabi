@@ -273,6 +273,7 @@ export const en: Dict = {
         parentName: { label: 'Parent’s name', placeholder: 'e.g. Dilnoza Karimova' },
         phone: { label: 'Phone number', placeholder: '+998 90 123 45 67' },
         childName: { label: 'Child’s name', placeholder: 'e.g. Aziza' },
+        grade: { label: 'Grade', placeholder: 'e.g. 3rd Grade' },
         note: {
           label: 'Question or comment',
           optional: 'optional',
@@ -283,6 +284,7 @@ export const en: Dict = {
         parentName: 'Please enter your name.',
         phone: 'Please enter the full phone number, e.g. +998 90 123 45 67.',
         childName: 'Please enter your child’s name.',
+        grade: 'Please enter the grade.',
       },
       submit: 'Submit request',
       openedTitle: 'Google Form opened',

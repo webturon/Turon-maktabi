@@ -8,13 +8,14 @@ type AdmissionRequest = {
   parentName: string
   phone: string
   childName: string
+  grade: string
   note: string
 }
 
 type Field = keyof AdmissionRequest
 type Errors = Partial<Record<Field, string>>
 
-const EMPTY: AdmissionRequest = { parentName: '', phone: '', childName: '', note: '' }
+const EMPTY: AdmissionRequest = { parentName: '', phone: '', childName: '', grade: '', note: '' }
 const GOOGLE_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdMx0UYC16pUmtldoCzIBQ1T-FLwyjpoHOWNpk8kvS1M2YBGA/viewform'
 
@@ -41,6 +42,7 @@ function validate(v: AdmissionRequest, f: Form): Errors {
   const digits = phoneDigits(v.phone).length
   if (digits < 9 || digits > 15) e.phone = f.errors.phone
   if (v.childName.trim().length < 2) e.childName = f.errors.childName
+  if (v.grade.trim().length < 1) e.grade = f.errors.grade
   return e
 }
 
@@ -67,6 +69,7 @@ export default function AdmissionForm({
       parentName: values.parentName.trim(),
       phone: formatPhone(values.phone),
       childName: values.childName.trim(),
+      grade: values.grade.trim(),
       note: values.note.trim(),
     }
     const found = validate(clean, f)
@@ -82,6 +85,7 @@ export default function AdmissionForm({
     target.searchParams.set('entry.622064174', clean.parentName)
     target.searchParams.set('entry.636878337', clean.childName)
     target.searchParams.set('entry.1776970859', clean.phone)
+    target.searchParams.set('entry.1335806866', clean.grade)
     target.searchParams.set('entry.296140481', clean.note)
 
     const url = target.toString()
@@ -191,6 +195,20 @@ export default function AdmissionForm({
             placeholder={f.fields.childName.placeholder}
           />
           {error('childName')}
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="adm-grade" className="mb-2 block text-[14px] text-cream/80">
+            {f.fields.grade.label} <span className="text-gold">*</span>
+          </label>
+          <input
+            {...field('grade')}
+            type="text"
+            autoComplete="off"
+            maxLength={20}
+            required
+            placeholder={f.fields.grade.placeholder}
+          />
+          {error('grade')}
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="adm-note" className="mb-2 block text-[14px] text-cream/80">
