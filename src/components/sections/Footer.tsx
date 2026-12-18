@@ -128,9 +128,12 @@ export default function Footer({ t }: { t: Dict }) {
       </div>
 
       <div className="shell flex flex-col-reverse items-start justify-between gap-4 border-t border-cream/10 py-7 text-[13.5px] text-cream/45 sm:flex-row sm:items-center">
-        <p>
-          © {year} {school.fullName}. {footer.rights}
-        </p>
+        <div className="flex flex-col gap-1 sm:gap-1.5">
+          <p>
+            © {year} {school.fullName}. {footer.rights}
+          </p>
+          <p>{footer.license}</p>
+        </div>
         <a
           href="#top"
           className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"

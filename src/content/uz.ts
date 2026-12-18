@@ -571,6 +571,7 @@ export const uz = {
     contact: 'Aloqa',
     social: 'Ijtimoiy tarmoqlar',
     rights: 'Barcha huquqlar himoyalangan.',
+    license: 'Litsenziya № 038782 · 14.09.2022',
     top: 'Yuqoriga',
   },
 }

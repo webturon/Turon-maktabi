@@ -491,6 +491,7 @@ export const en: Dict = {
     contact: 'Contact',
     social: 'Social media',
     rights: 'All rights reserved.',
+    license: 'License № 038782 · 14.09.2022',
     top: 'Back to top',
   },
 }
