@@ -112,12 +112,15 @@ export default function Footer({ t }: { t: Dict }) {
             ))}
             {ig && (
               <li>
-                <span
+                <a
+                  href={`https://www.instagram.com/${ig}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`Instagram: @${ig}`}
-                  className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream/80"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-gold-light hover:text-gold-light"
                 >
                   <Instagram size={19} />
-                </span>
+                </a>
               </li>
             )}
           </ul>
