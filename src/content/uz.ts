@@ -305,7 +305,7 @@ export const uz = {
     kicker: 'Qabul',
     title: 'Farzandingiz kelajagi uchun to‘g‘ri tanlov!',
     lead: 'Arizani qoldiring — qabul bo‘limi siz bilan bog‘lanib, qabul shartlari, sinflar va maktabga tashrif haqida batafsil ma’lumot beradi.',
-    image: { src: '/images/backpacks', alt: 'Ryukzak taqqan bolalar maktab tomon yurmoqda' },
+    image: { src: '/images/school-room', alt: 'Maktab xonasi' },
     steps: [
       { title: 'Ariza qoldiring', text: 'Formani to‘ldirib, Google Form orqali yuboring.' },
       {

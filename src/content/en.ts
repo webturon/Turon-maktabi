@@ -258,7 +258,7 @@ export const en: Dict = {
     kicker: 'Admissions',
     title: 'The right choice for your child’s future!',
     lead: 'Leave a request and our admissions office will contact you with details about admission requirements, grades and visiting the school.',
-    image: { src: '/images/backpacks', alt: 'Children with backpacks walking to school' },
+    image: { src: '/images/school-room', alt: 'School classroom' },
     steps: [
       { title: 'Leave a request', text: 'Fill in the form and send it via Google Forms.' },
       { title: 'We talk', text: 'Our admissions office contacts you and answers your questions.' },
