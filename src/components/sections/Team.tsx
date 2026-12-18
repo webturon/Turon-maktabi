@@ -88,7 +88,6 @@ export default function Team({ t }: { t: Dict }) {
                         <h4 className="font-display text-[22px] leading-[1.15] text-balance sm:text-[clamp(22px,2.2vw,28px)]">
                           {p.role}
                         </h4>
-                        <p className="mt-2 text-[14px] text-mute">{team.pending}</p>
                       </>
                     )}
                   </div>
@@ -98,9 +97,6 @@ export default function Team({ t }: { t: Dict }) {
           </ul>
         </div>
 
-        <p className="mt-14 border-t border-ink/10 pt-6 text-[14px] text-mute md:mt-20">
-          {team.note}
-        </p>
       </div>
     </section>
   )

@@ -366,28 +366,24 @@ export const uz = {
     lead: 'Maktabni boshqaradigan insonlar.',
     leadersTitle: 'Rahbariyat',
     teachersTitle: 'Ustozlar',
-    // Shown while a person's name is empty.
-    pending: 'Ma’lumot tez orada',
-    note: 'Rahbariyatning ismi, surati va ma’lumotlari maktab tasdiqlagach joylanadi.',
     // Fill in name, bio and photo ("/images/<file>", see README) when the school sends them.
     // The role and subject lists are typical for a school and must be confirmed too.
     leaders: [
       { name: '', role: 'Direktor', bio: '', photo: '' },
-      { name: '', role: 'Direktorning o‘quv ishlari bo‘yicha o‘rinbosari', bio: '', photo: '' },
+      { name: '', role: 'O‘quv ishlari bo‘yicha direktor o‘rinbosari', bio: '', photo: '' },
       {
         name: '',
-        role: 'Direktorning ma’naviy-ma’rifiy ishlar bo‘yicha o‘rinbosari',
+        role: 'Ma’naviy-ma’rifiy ishlar bo‘yicha direktor o‘rinbosari',
         bio: '',
         photo: '',
       },
       {
         name: '',
-        role: 'Direktorning xo‘jalik ishlari bo‘yicha o‘rinbosari',
+        role: 'Xo‘jalik ishlari bo‘yicha direktor o‘rinbosari',
         bio: '',
         photo: '',
       },
       { name: '', role: 'Hamshira', bio: '', photo: '' },
-      { name: '', role: 'Administrator', bio: '', photo: '' },
       { name: '', role: 'Administrator', bio: '', photo: '' },
     ],
   },

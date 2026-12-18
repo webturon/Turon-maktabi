@@ -39,7 +39,7 @@ export function prepareAssistantTopics(t: Dict): PreparedTopic[] {
     mission: t.about.mission,
     values: t.philosophy.items.map((i) => i.title).join(', '),
     advantages: t.advantages.items.map((i) => `• ${i.title}`).join('\n'),
-    teamNote: t.team.note,
+    teamNote: t.team.leaders.map((p) => p.role).join(', '),
     galleryNote: t.gallery.note,
   }
   const links: Record<string, string | null> = {

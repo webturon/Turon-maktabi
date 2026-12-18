@@ -252,10 +252,10 @@ export const en: Dict = {
         caption: 'Physics lesson',
       },
     ],
-  },
-
-  admission: {
-    kicker: 'Admissions',
+  },      
+      
+  admission: {      
+    kicker: 'Admissions',      
     title: 'The right choice for your child’s future!',
     lead: 'Leave a request and our admissions office will contact you with details about admission requirements, grades and visiting the school.',
     image: { src: '/images/school-room', alt: 'School classroom' },
@@ -317,15 +317,12 @@ export const en: Dict = {
     lead: 'The people who lead the school.',
     leadersTitle: 'Leadership',
     teachersTitle: 'Teachers',
-    pending: 'Details coming soon',
-    note: 'Names, photos and details of the leadership will be added once the school confirms them.',
     leaders: [
       { name: '', role: 'Director', bio: '', photo: '' },
       { name: '', role: 'Deputy Director for Academic Affairs', bio: '', photo: '' },
       { name: '', role: 'Deputy Director for Moral and Educational Work', bio: '', photo: '' },
       { name: '', role: 'Deputy Director for Economic Affairs', bio: '', photo: '' },
       { name: '', role: 'Nurse', bio: '', photo: '' },
-      { name: '', role: 'Administrator', bio: '', photo: '' },
       { name: '', role: 'Administrator', bio: '', photo: '' },
     ],
   },

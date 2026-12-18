@@ -111,9 +111,13 @@ export default function Footer({ t }: { t: Dict }) {
               </li>
             ))}
             {ig && (
-              <li className="flex min-h-11 items-center gap-2 text-[14px] text-cream/75">
-                <Instagram size={19} />
-                <span>@{ig}</span>
+              <li>
+                <span
+                  aria-label={`Instagram: @${ig}`}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream/80"
+                >
+                  <Instagram size={19} />
+                </span>
               </li>
             )}
           </ul>
