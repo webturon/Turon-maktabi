@@ -91,7 +91,18 @@ export default function Contact({ t }: { t: Dict }) {
               )}
             </Row>
             <Row icon={<Instagram size={18} />} label={contact.labels.instagram}>
-              {ig ? <span>@{ig}</span> : <span className="text-mute">{t.ui.linkSoon}</span>}
+              {ig ? (
+                <a
+                  href={`https://www.instagram.com/${ig}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkCls}
+                >
+                  @{ig}
+                </a>
+              ) : (
+                <span className="text-mute">{t.ui.linkSoon}</span>
+              )}
             </Row>
           </ul>
         </div>
