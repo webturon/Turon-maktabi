@@ -125,8 +125,8 @@ export const uz = {
     mission: 'Maqsadimiz — ilmli, odobli va yurtiga naf keltiradigan avlodni tarbiyalash.',
     missionLabel: 'Missiyamiz',
     image: {
-      src: '/images/teacher-reading',
-      alt: 'Ustoz o‘quvchi qiz bilan birga kitob o‘qimoqda',
+      src: '/images/school-about',
+      alt: 'Turon maktabi',
     },
     pillars: [
       {
@@ -189,8 +189,8 @@ export const uz = {
         motto: 'Poydevor yillari',
         text: 'O‘qish, yozish va hisob ko‘nikmalari, atrof-olamni kashf etish va odob darslari. Bola maktabni sevib qolishi — birinchi vazifamiz.',
         image: {
-          src: '/images/primary-class',
-          alt: 'Boshlang‘ich sinf o‘quvchilari darsda qo‘l ko‘tarmoqda',
+          src: '/images/school-stage1',
+          alt: '1–4-sinf o‘quvchilari',
         },
       },
       {
@@ -198,14 +198,14 @@ export const uz = {
         title: 'O‘rta ta’lim',
         motto: 'Tafakkur yillari',
         text: 'Aniq va tabiiy fanlar, ona tili va adabiyot, xorijiy tillar. Loyihalar va tajribalar orqali bilimni amalda qo‘llash.',
-        image: { src: '/images/middle-maps', alt: 'O‘quvchilar xarita ustida birga ishlamoqda' },
+        image: { src: '/images/school-stage2', alt: '5–9-sinf o‘quvchilari' },
       },
       {
         grades: '10–11-sinflar',
         title: 'Yuqori sinflar',
         motto: 'Tanlov yillari',
         text: 'Chuqurlashtirilgan fanlar, oliy ta’limga tayyorgarlik va kasb tanlashda yo‘l-yo‘riq.',
-        image: { src: '/images/senior-class', alt: 'Yuqori sinf o‘quvchilari darsda' },
+        image: { src: '/images/school-stage3', alt: '10–11-sinf o‘quvchilari' },
       },
     ],
     tracks: [

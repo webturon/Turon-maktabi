@@ -88,7 +88,7 @@ export const en: Dict = {
     body: 'Our branch in Uzbekistan District aims to be a place parents can trust and a warm, safe home for children. We give every pupil individual attention, treat every lesson with responsibility and work closely with families.',
     mission: 'Our goal is to raise an educated, well-mannered generation that serves its country.',
     missionLabel: 'Our mission',
-    image: { src: '/images/teacher-reading', alt: 'A teacher reading a book with a pupil' },
+    image: { src: '/images/school-about', alt: 'Turon school' },
     pillars: [
       {
         title: 'Character',
@@ -152,21 +152,21 @@ export const en: Dict = {
         title: 'Primary school',
         motto: 'The foundation years',
         text: 'Reading, writing and numeracy, discovering the world around us, and lessons in good manners. Our first task is for children to love school.',
-        image: { src: '/images/primary-class', alt: 'Primary pupils raising their hands in class' },
+        image: { src: '/images/school-stage1', alt: 'Grades 1–4 pupils' },
       },
       {
         grades: 'Grades 5–9',
         title: 'Middle school',
         motto: 'The thinking years',
         text: 'Mathematics and sciences, native language and literature, foreign languages. Putting knowledge into practice through projects and experiments.',
-        image: { src: '/images/middle-maps', alt: 'Pupils working together over a map' },
+        image: { src: '/images/school-stage2', alt: 'Grades 5–9 pupils' },
       },
       {
         grades: 'Grades 10–11',
         title: 'High school',
         motto: 'The years of choice',
         text: 'Advanced subjects, university preparation and guidance in choosing a career.',
-        image: { src: '/images/senior-class', alt: 'High school students in class' },
+        image: { src: '/images/school-stage3', alt: 'Grades 10–11 pupils' },
       },
     ],
     tracks: [
