@@ -155,13 +155,13 @@ export default function Header({
                   <a
                     href={item.href}
                     aria-current={active === item.href ? 'location' : undefined}
-                    className={`relative rounded-full px-3 py-2 text-[14.5px] 2xl:px-3.5 transition-colors duration-300 hover:text-gold-light ${
+                    className={`relative whitespace-nowrap rounded-full px-2 py-2 text-[14.5px] 2xl:px-3 transition-colors duration-300 hover:text-gold-light ${
                       active === item.href ? 'text-gold-light' : 'text-cream/80'
                     }`}
                   >
                     {item.label}
                     <span
-                      className={`absolute inset-x-3 -bottom-0.5 2xl:inset-x-3.5 h-px origin-left bg-gold transition-transform duration-500 ${
+                      className={`absolute inset-x-2 -bottom-0.5 2xl:inset-x-3 h-px origin-left bg-gold transition-transform duration-500 ${
                         active === item.href ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />

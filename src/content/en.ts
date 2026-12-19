@@ -60,6 +60,7 @@ export const en: Dict = {
     { href: '#afzalliklar', label: 'Why us' },
     { href: '#jamoa', label: 'Team' },
     { href: '#galereya', label: 'Gallery' },
+    { href: '#filiallar', label: 'Branches' },
     { href: '#aloqa', label: 'Contact' },
   ],
 
@@ -326,6 +327,19 @@ export const en: Dict = {
       { name: '', role: 'Deputy Director for Economic Affairs', bio: '', photo: '' },
       { name: '', role: 'Nurse', bio: '', photo: '' },
       { name: '', role: 'Administrator', bio: '', photo: '' },
+    ],
+  },
+
+  branches: {
+    kicker: 'Turon Odob-ilm',
+    title: 'Our branches',
+    lead: 'Four branches of Turon Odob-ilm school.',
+    homeLinkLabel: 'go to homepage',
+    items: [
+      { name: 'Yaypan branch', href: '#top' },
+      { name: 'Kokand branch' },
+      { name: 'Oltiariq branch' },
+      { name: 'Furqat branch' },
     ],
   },
 

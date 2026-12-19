@@ -60,6 +60,7 @@ export const ru: Dict = {
     { href: '#afzalliklar', label: 'Преимущества' },
     { href: '#jamoa', label: 'Педагоги' },
     { href: '#galereya', label: 'Галерея' },
+    { href: '#filiallar', label: 'Филиалы' },
     { href: '#aloqa', label: 'Контакты' },
   ],
 
@@ -337,6 +338,19 @@ export const ru: Dict = {
       },
       { name: '', role: 'Медсестра', bio: '', photo: '' },
       { name: '', role: 'Администратор', bio: '', photo: '' },
+    ],
+  },
+
+  branches: {
+    kicker: 'Turon Odob-ilm',
+    title: 'Наши филиалы',
+    lead: 'Четыре филиала школы Turon Odob-ilm.',
+    homeLinkLabel: 'перейти на главную страницу',
+    items: [
+      { name: 'Филиал в Яйпане', href: '#top' },
+      { name: 'Филиал в Коканде' },
+      { name: 'Филиал в Олтиарике' },
+      { name: 'Филиал в Фуркате' },
     ],
   },
 

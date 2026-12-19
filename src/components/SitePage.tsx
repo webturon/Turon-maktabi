@@ -8,6 +8,7 @@ import Programs from '@/components/sections/Programs'
 import Advantages from '@/components/sections/Advantages'
 import Team from '@/components/sections/Team'
 import Gallery from '@/components/sections/Gallery'
+import Branches from '@/components/sections/Branches'
 import Admission from '@/components/sections/Admission'
 import Contact from '@/components/sections/Contact'
 import Footer from '@/components/sections/Footer'
@@ -63,6 +64,7 @@ export default function SitePage({ locale }: { locale: Locale }) {
         <Advantages t={t} />
         <Team t={t} />
         <Gallery gallery={t.gallery} ui={t.ui} />
+        <Branches branches={t.branches} />
         <Admission t={t} />
         <Contact t={t} />
       </main>

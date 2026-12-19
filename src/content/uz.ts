@@ -96,6 +96,7 @@ export const uz = {
     { href: '#afzalliklar', label: 'Afzalliklar' },
     { href: '#jamoa', label: 'Ustozlar' },
     { href: '#galereya', label: 'Galereya' },
+    { href: '#filiallar', label: 'Filiallar' },
     { href: '#aloqa', label: 'Aloqa' },
   ],
 
@@ -387,6 +388,19 @@ export const uz = {
       },
       { name: '', role: 'Hamshira', bio: '', photo: '' },
       { name: '', role: 'Administrator', bio: '', photo: '' },
+    ],
+  },
+
+  branches: {
+    kicker: 'Turon Odob-ilm',
+    title: 'Filiallarimiz',
+    lead: 'Turon Odob-ilm maktabining to‘rtta filiali.',
+    homeLinkLabel: 'bosh sahifaga o‘tish',
+    items: [
+      { name: 'Yaypan filiali', href: '#top' },
+      { name: 'Qo‘qon filiali' },
+      { name: 'Oltiariq filiali' },
+      { name: 'Furqat filiali' },
     ],
   },
 
