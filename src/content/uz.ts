@@ -210,9 +210,12 @@ export const uz = {
       },
     ],
     tracks: [
-      { title: 'Xorijiy tillar', text: 'Ingliz va rus tillari, so‘zlashuv ko‘nikmasiga urg‘u.' },
+      { title: 'Xorijiy tillar', text: 'Ingliz, rus va arab tillari.' },
       { title: 'Odob va ma’naviyat', text: 'Odob darslari, kitobxonlik, milliy qadriyatlar.' },
-      { title: 'Raqamli ko‘nikmalar', text: 'Kompyuter savodxonligi va dasturlash asoslari.' },
+      {
+        title: 'Raqamli ko‘nikmalar',
+        text: 'Kompyuter savodxonligi, IT va dasturlash yo‘nalishlari, sun’iy intellekt.',
+      },
       { title: 'Sport va ijod', text: 'Jismoniy tarbiya, san’at va qiziqishga ko‘ra to‘garaklar.' },
     ],
     note: 'Sinflar, fanlar va to‘garaklarning aniq ro‘yxatini qabul bo‘limidan bilib olishingiz mumkin.',

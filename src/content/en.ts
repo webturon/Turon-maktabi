@@ -171,9 +171,12 @@ export const en: Dict = {
       },
     ],
     tracks: [
-      { title: 'Foreign languages', text: 'English and Russian, with a focus on speaking.' },
+      { title: 'Foreign languages', text: 'English, Russian and Arabic.' },
       { title: 'Ethics and values', text: 'Manners lessons, reading and national values.' },
-      { title: 'Digital skills', text: 'Computer literacy and the basics of programming.' },
+      {
+        title: 'Digital skills',
+        text: 'Computer literacy, IT and programming pathways, and artificial intelligence.',
+      },
       { title: 'Sport and the arts', text: 'Physical education, art and clubs by interest.' },
     ],
     note: 'Ask our admissions office for the exact list of grades, subjects and clubs.',
