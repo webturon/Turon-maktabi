@@ -106,7 +106,7 @@ export const uz = {
     title: ['Odob va ilm —', 'kelajakka', 'ikki qanot'],
     lead: 'Turon Odob-ilm maktabida farzandingiz chuqur bilim bilan birga go‘zal xulq, mustaqil fikr va mas’uliyatni o‘rganadi. Biz har bir bolani ilmga qiziqtiramiz va yaxshi inson bo‘lib ulg‘ayishiga yordam beramiz.',
     secondary: { href: '#maktab', label: 'Maktab haqida' },
-    image: { src: '/images/hero-writing', alt: 'Daftariga diqqat bilan yozayotgan o‘quvchi' },
+    image: { src: '/images/school-hero', alt: 'Turon maktabi' },
     caption: 'Har bir dars — kelajakka qo‘yilgan qadam',
     seal: 'TURON ODOB-ILM · XUSUSIY MAKTABI · ',
     pillars: [

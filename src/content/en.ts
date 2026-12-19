@@ -70,7 +70,7 @@ export const en: Dict = {
     title: ['Character and knowledge —', 'two wings', 'for the future'],
     lead: 'At Turon Odob-ilm, your child gains deep knowledge together with good character, independent thinking and a sense of responsibility. We spark a love of learning and help every child grow into a good person.',
     secondary: { href: '#maktab', label: 'About the school' },
-    image: { src: '/images/hero-writing', alt: 'A pupil writing carefully in a notebook' },
+    image: { src: '/images/school-hero', alt: 'Turon school' },
     caption: 'Every lesson is a step into the future',
     seal: 'TURON ODOB-ILM · PRIVATE SCHOOL · ',
     pillars: [
